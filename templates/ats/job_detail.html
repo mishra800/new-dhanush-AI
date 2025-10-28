@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Job: {{ job.title }}</h2>
+  <p>{{ job.description }}</p>
+  <p><a href="{{ url_for('ats.apply_job', job_id=job.id) }}">Apply to this job</a></p>
+  <h3>Applications</h3>
+  <form method="post" action="{{ url_for('ats.auto_promote', job_id=job.id) }}">
+    Promote top <input type="number" name="top_n" value="3" style="width:60px"> from APPLIED → SCREENING
+    <button type="submit">Auto Promote</button>
+  </form>
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Applicant</th><th>Resume Score</th><th>Interview Score</th><th>Final Score</th><th>Status</th><th>Action</th></tr>
+    {% for a in applications %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.applicant.name }}</td>
+        <td>{{ a.resume_score or '-' }}</td>
+        <td>{{ a.interview_score or '-' }}</td>
+        <td>{{ a.final_score or '-' }}</td>
+        <td>{{ a.status.value }}</td>
+        <td><a href="{{ url_for('ats.application_detail', app_id=a.id) }}">View</a></td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

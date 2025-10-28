@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:900px;margin:0 auto;">
+  <h2>HR Chatbot</h2>
+
+  <div style="margin-bottom: 12px;">
+    <form id="uploadForm" enctype="multipart/form-data">
+      <label>Upload company doc (PDF/DOCX/TXT) to provide context:</label><br>
+      <input type="file" name="file" id="fileInput" accept=".pdf,.docx,.doc,.txt">
+      <input type="text" name="uploader" placeholder="your name (optional)">
+      <button type="submit">Upload</button>
+      <span id="uploadStatus"></span>
+    </form>
+  </div>
+
+  <div id="chatBox" style="border:1px solid #ddd;padding:12px;border-radius:8px;height:400px;overflow:auto;">
+    <!-- messages will appear here -->
+  </div>
+
+  <div style="margin-top:8px;display:flex;gap:8px;">
+    <input id="questionInput" style="flex:1;padding:8px;" placeholder="Ask HR anything...">
+    <button id="askBtn">Ask</button>
+  </div>
+
+  <div style="margin-top:8px;">
+    <label><input type="checkbox" id="useOpenAI" checked> Use OpenAI (if configured)</label>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

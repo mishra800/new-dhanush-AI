@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Upload Resume</h2>
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('resume.upload_resume') }}">
+    <input type="file" name="resume" accept=".pdf,.docx,.doc,.txt" required><br><br>
+    <button type="submit">Upload & Parse</button>
+  </form>
+  <p><a href="{{ url_for('resume.list_resumes') }}">View uploaded resumes</a></p>
+{% endblock %}

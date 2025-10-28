@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Review #{{ review.id }} — Employee {{ review.employee_id }}</h2>
+  <p>Period: {{ review.period_start }} → {{ review.period_end }}</p>
+  <p>Scores: <pre>{{ review.scores }}</pre></p>
+  <p>Overall: {{ review.overall_score }}</p>
+
+  <h3>Summary</h3>
+  <p>{% if review.summary %}{{ review.summary }}{% else %}No summary yet{% endif %}</p>
+
+  <form method="post" action="{{ url_for('perf.generate_summary', review_id=review.id) }}">
+    <label><input type="checkbox" name="use_llm" value="true"> Use LLM summary (requires OPENAI_API_KEY)</label><br>
+    <button type="submit">Generate Summary</button>
+  </form>
+
+  <p><a href="{{ url_for('perf.create_review') }}">Create another review</a></p>
+{% endblock %}

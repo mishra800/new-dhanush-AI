@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Employee Dashboard — #{{ employee_id }}</h2>
+
+  <h3>Risk Scores</h3>
+  <p>Attrition risk: {{ risks.attrition_risk }} | Burnout risk: {{ risks.burnout_risk }}</p>
+
+  <h3>Recent Metrics (last entries)</h3>
+  <table border="1" cellpadding="6">
+    <tr><th>Date</th><th>Hours</th><th>Leaves</th><th>Avg Polarity</th><th>Tasks</th></tr>
+    {% for m in metrics %}
+      <tr>
+        <td>{{ m.date }}</td>
+        <td>{{ m.hours_worked or '-' }}</td>
+        <td>{{ m.leaves_taken or 0 }}</td>
+        <td>{{ m.avg_feedback_polarity or '-' }}</td>
+        <td>{{ m.tasks_completed or 0 }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <h3>Recent Feedback</h3>
+  <ul>
+  {% for f in feedbacks %}
+    <li>{{ f.created_at }} — {{ f.text[:140] }} ... (polarity {{ f.polarity }})</li>
+  {% endfor %}
+  </ul>
+
+  <h3>Recent Reviews</h3>
+  <ul>
+  {% for r in reviews %}
+    <li>{{ r.created_at }} — Overall: {{ r.overall_score }} — <a href="{{ url_for('perf.view_review', review_id=r.id) }}">View</a></li>
+  {% endfor %}
+  </ul>
+{% endblock %}

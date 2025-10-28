@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Feedback #{{ feedback.id }}</h2>
+  <p><b>About employee:</b> {{ feedback.employee_id }}</p>
+  <pre>{{ feedback.text }}</pre>
+  <p>Polarity: {{ feedback.polarity }} | Subjectivity: {{ feedback.subjectivity }} | VADER: {{ feedback.vader_compound }}</p>
+  <p>Tags: {% if feedback.tags %}{{ feedback.tags|join(', ') }}{% else %}-{% endif %}</p>
+  <p><a href="{{ url_for('perf.list_feedbacks', employee_id=feedback.employee_id) }}">Back</a></p>
+{% endblock %}

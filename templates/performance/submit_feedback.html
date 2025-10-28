@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Submit Feedback</h2>
+  <form method="post" action="{{ url_for('perf.submit_feedback') }}">
+    <label>Employee ID (the person this feedback is about)</label><br>
+    <input name="employee_id" required type="number"><br><br>
+
+    <label>Your user id (optional)</label><br>
+    <input name="author_id" type="number"><br><br>
+
+    <label>Feedback text</label><br>
+    <textarea name="text" rows="6" cols="80" required></textarea><br><br>
+
+    <label>Tags (comma-separated)</label><br>
+    <input name="tags"><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+{% endblock %}

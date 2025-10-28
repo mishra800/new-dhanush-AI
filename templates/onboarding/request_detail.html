@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Onboarding Request #{{ request.id }} — {{ request.candidate_name }}</h2>
+  <p>Email: {{ request.email }} | Phone: {{ request.phone }}</p>
+  <p>Position: {{ request.position }} | Start date: {{ request.start_date or '-' }}</p>
+
+  <h3>Tasks</h3>
+  <form method="post" action="">
+    <table border="1" cellpadding="6">
+      <tr><th>Title</th><th>Owner</th><th>Status</th><th>Due Date</th><th>Action</th></tr>
+      {% for t in tasks %}
+        <tr>
+          <td>{{ t.title }}</td>
+          <td>{{ t.owner or '-' }}</td>
+          <td>{{ t.status.value if t.status else t.status }}</td>
+          <td>{{ t.due_date or '-' }}</td>
+          <td>
+            <form method="post" action="{{ url_for('onboard.update_task', task_id=t.id) }}">
+              <select name="status">
+                <option value="pending" {% if t.status == TaskStatus.PENDING %}selected{% endif %}>Pending</option>
+                <option value="in_progress" {% if t.status == TaskStatus.IN_PROGRESS %}selected{% endif %}>In Progress</option>
+                <option value="done" {% if t.status == TaskStatus.DONE %}selected{% endif %}>Done</option>
+              </select>
+              <input name="owner" placeholder="owner/email" value="{{ t.owner or '' }}">
+              <button type="submit">Update</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  </form>
+
+  <h3>Offer Letter</h3>
+  {% if request.offer %}
+    <p>Generated: {{ request.offer.generated_at }}</p>
+    <p>
+      <a href="{{ url_for('onboard.download_offer', request_id=request.id) }}">Download Offer</a>
+    </p>
+  {% else %}
+    <form method="post" action="{{ url_for('onboard.generate_offer', request_id=request.id) }}">
+      <label>Compensation</label><br><input name="compensation"><br><br>
+      <label>HR Name</label><br><input name="hr_name"><br><br>
+      <label>Company</label><br><input name="company_name"><br><br>
+      <button type="submit">Generate Offer Letter</button>
+    </form>
+  {% endif %}
+
+  {% if request.offer %}
+    <form method="post" action="{{ url_for('onboard.send_offer', request_id=request.id) }}">
+      <input name="company_name" placeholder="Company name">
+      <input name="subject" placeholder="Email subject">
+      <textarea name="body" placeholder="Email body">Please find attached your offer letter.</textarea><br>
+      <button type="submit">Send Offer by Email</button>
+    </form>
+  {% endif %}
+
+  <h3>Reminders</h3>
+  <form method="post" action="{{ url_for('onboard.send_task_reminders', request_id=request.id) }}">
+    <button type="submit">Send Reminders for pending tasks</button>
+  </form>
+
+  <p><a href="{{ url_for('onboard.list_requests') }}">Back to requests</a></p>
+{% endblock %}

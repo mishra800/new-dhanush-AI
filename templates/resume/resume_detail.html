@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Resume #{{ resume.id }} — {{ resume.original_filename }}</h2>
+  <p>Uploaded at: {{ resume.uploaded_at }}</p>
+  <h3>Detected Skills</h3>
+  <p>{% if resume.skills %}{{ resume.skills|join(', ') }}{% else %}No skills detected{% endif %}</p>
+
+  <h3>Parsed Text (first 2000 chars)</h3>
+  <pre style="white-space: pre-wrap; max-height: 500px; overflow:auto;">{{ resume.parsed_text[:2000] }}{% if resume.parsed_text|length > 2000 %}...{% endif %}</pre>
+
+  <p><a href="{{ url_for('resume.list_resumes') }}">Back to list</a></p>
+{% endblock %}

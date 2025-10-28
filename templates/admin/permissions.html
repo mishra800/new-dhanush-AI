@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Role Permissions</h1>
+  <form method="post">
+    <label>Role</label><input name="role_name" required>
+    <label>Permission</label><input name="permission" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <h3>Existing</h3>
+  <table border="1">
+    <tr><th>Role</th><th>Permission</th><th>Action</th></tr>
+    {% for p in items %}
+      <tr>
+        <td>{{ p.role_name }}</td>
+        <td>{{ p.permission }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.permission_delete', pid=p.id) }}">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Match Results for "{{ job_title }}"</h2>
+  <p><b>Job Description (first 400 chars)</b> — {{ job_desc[:400] }}{% if job_desc|length>400 %}...{% endif %}</p>
+  <p><a href="{{ url_for('resume.match_resumes') }}">Run another match</a> | <a href="{{ url_for('resume.list_resumes') }}">Back to resumes</a></p>
+
+  <table border="1" cellpadding="6">
+    <tr><th>Rank</th><th>Resume</th><th>Skills</th><th>Score</th></tr>
+    {% for idx, item in enumerate(results) %}
+      <tr>
+        <td>{{ idx+1 }}</td>
+        <td><a href="{{ url_for('resume.view_resume', resume_id=item.resume.id) }}">{{ item.resume.original_filename }}</a></td>
+        <td>{% if item.resume.skills %}{{ item.resume.skills|join(', ') }}{% else %}-{% endif %}</td>
+        <td>{{ ('%.4f'|format(item.score)) }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

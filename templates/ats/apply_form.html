@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Apply to {{ job.title }}</h2>
+  <form method="post">
+    <label>Name</label><br>
+    <input name="name" required><br><br>
+    <label>Email</label><br>
+    <input name="email" required><br><br>
+    <label>Phone</label><br>
+    <input name="phone"><br><br>
+    <label>Experience (years)</label><br>
+    <input name="experience_years" type="number" step="0.1"><br><br>
+    <label>Attach Resume (choose from previously uploaded)</label><br>
+    <select name="resume_id">
+      <option value="">-- none --</option>
+      {% for r in resumes %}
+        <option value="{{ r.id }}">{{ r.original_filename }} ({{ r.uploaded_at }})</option>
+      {% endfor %}
+    </select><br><br>
+    <button type="submit">Submit Application</button>
+  </form>
+{% endblock %}

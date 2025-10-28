@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Interview #{{ interview.id }} — {{ interview.candidate_name }}</h2>
+  <p>Score: {{ interview.score }}</p>
+  <h3>Responses</h3>
+  <table border="1" cellpadding="6">
+    <tr><th>Question</th><th>Answer</th><th>Audio</th><th>Score</th></tr>
+    {% for r in responses %}
+      <tr>
+        <td>{{ r.question.title }}</td>
+        <td>{{ r.answer_text[:400] }}{% if r.answer_text|length>400 %}...{% endif %}</td>
+        <td>{% if r.audio_filename %}<a href="{{ url_for('static', filename='uploads/' ~ r.audio_filename) }}" target="_blank">Audio</a>{% else %}-{% endif %}</td>
+        <td>{{ r.score }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

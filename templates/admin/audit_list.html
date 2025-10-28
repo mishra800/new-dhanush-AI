@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Audit Logs</h1>
+  <p><a href="{{ url_for('admin.export_audits') }}">Export CSV</a></p>
+  <table border="1" cellpadding="6">
+    <tr><th>Time</th><th>Actor</th><th>Action</th><th>Resource</th><th>Details</th><th>IP</th></tr>
+    {% for l in logs %}
+      <tr>
+        <td>{{ l.created_at }}</td>
+        <td>{{ l.actor_name or l.actor_id }}</td>
+        <td>{{ l.action.value }}</td>
+        <td>{{ l.resource_type }} / {{ l.resource_id }}</td>
+        <td><pre style="white-space:pre-wrap;">{{ l.details }}</pre></td>
+        <td>{{ l.ip_address }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

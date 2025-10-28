@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Create Onboarding Request</h2>
+  <form method="post">
+    <label>Candidate name</label><br>
+    <input name="candidate_name" required><br><br>
+    <label>Email</label><br>
+    <input name="email" type="email" required><br><br>
+    <label>Phone</label><br>
+    <input name="phone"><br><br>
+    <label>Position</label><br>
+    <input name="position" required><br><br>
+    <label>Start date</label><br>
+    <input name="start_date" type="date"><br><br>
+    <button type="submit">Create Request</button>
+  </form>
+{% endblock %}

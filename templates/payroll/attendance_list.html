@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Attendance Records — Employee #{{ emp_id }}</h2>
+<table border="1">
+<tr><th>Date</th><th>In</th><th>Out</th><th>Hours</th></tr>
+{% for r in recs %}
+<tr><td>{{ r.check_in.date() }}</td><td>{{ r.check_in.time() }}</td><td>{{ r.check_out.time() }}</td><td>{{ '%.2f'|format(r.hours_worked) }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

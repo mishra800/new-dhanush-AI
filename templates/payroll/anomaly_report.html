@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Anomaly Detection Report</h2>
+<table border="1">
+<tr><th>Employee</th><th>Anomaly Count</th></tr>
+{% for emp, count in grouped.items() %}
+<tr><td>{{ emp }}</td><td>{{ count }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

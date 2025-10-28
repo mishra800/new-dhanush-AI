@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Admin & Compliance Dashboard</h1>
+  <div style="display:flex;gap:20px;">
+    <div><h3>Audit logs</h3><p>{{ audits_count }}</p><a href="{{ url_for('admin.admin_audits') }}">View</a></div>
+    <div><h3>API logs</h3><p>{{ api_count }}</p><a href="{{ url_for('admin.view_api_logs') }}">View</a></div>
+    <div><h3>AI activity</h3><p>{{ ai_count }}</p><a href="{{ url_for('admin.ai_activity') }}">View</a></div>
+  </div>
+{% endblock %}

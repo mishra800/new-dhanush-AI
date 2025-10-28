@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Mark Attendance</h2>
+<form method="post">
+  <label>Employee ID</label><input name="employee_id" type="number" required><br>
+  <label>Check In</label><input type="datetime-local" name="check_in" required><br>
+  <label>Check Out</label><input type="datetime-local" name="check_out" required><br>
+  <label>Latitude</label><input name="geo_lat" placeholder="opt"><br>
+  <label>Longitude</label><input name="geo_lon" placeholder="opt"><br><br>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}

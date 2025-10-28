@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Question {{ index }} / {{ total }}</h2>
+  <h3>{{ question.title }}</h3>
+  <p>{{ question.prompt }}</p>
+
+  <form method="post" action="{{ url_for('interview.answer_question') }}" enctype="multipart/form-data">
+    <label>Answer (text)</label><br>
+    <textarea name="answer_text" rows="6" cols="80"></textarea><br><br>
+
+    <label>Or upload audio (wav/mp3/m4a)</label><br>
+    <input type="file" name="answer_audio" accept=".wav,.mp3,.m4a"><br><br>
+
+    <button type="submit">Submit Answer</button>
+  </form>
+{% endblock %}

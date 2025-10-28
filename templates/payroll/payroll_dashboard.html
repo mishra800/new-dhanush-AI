@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payroll — Employee #{{ pr.employee_id }} Month {{ pr.month }}</h2>
+<ul>
+<li>Base Salary: ₹{{ pr.base_salary }}</li>
+<li>Total Hours: {{ pr.total_hours }}</li>
+<li>Overtime Hours: {{ pr.overtime_hours }}</li>
+<li>Leaves: {{ pr.leaves }}</li>
+<li><b>Final Salary: ₹{{ pr.final_salary }}</b></li>
+</ul>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Match Resumes to Job</h2>
+  <form method="post" action="{{ url_for('resume.match_resumes') }}">
+    <label>Job Title (optional)</label><br>
+    <input type="text" name="job_title" placeholder="Senior Python Developer"><br><br>
+
+    <label>Job Description (paste full JD)</label><br>
+    <textarea name="job_description" rows="8" cols="80" required></textarea><br><br>
+
+    <button type="submit">Match</button>
+  </form>
+{% endblock %}

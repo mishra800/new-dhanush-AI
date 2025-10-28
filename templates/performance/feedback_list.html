@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Feedbacks for Employee #{{ employee_id }}</h2>
+  <p><a href="{{ url_for('perf.submit_feedback') }}">Submit feedback</a></p>
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Text</th><th>Polarity</th><th>Vader</th><th>Date</th><th>View</th></tr>
+    {% for f in feedbacks %}
+      <tr>
+        <td>{{ f.id }}</td>
+        <td>{{ f.text[:120] }}{% if f.text|length>120 %}...{% endif %}</td>
+        <td>{{ f.polarity }}</td>
+        <td>{{ f.vader_compound }}</td>
+        <td>{{ f.created_at }}</td>
+        <td><a href="{{ url_for('perf.view_feedback', fb_id=f.id) }}">View</a></td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

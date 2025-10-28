@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>API Logs</h1>
+  <p><a href="{{ url_for('admin.export_api_logs') }}">Export CSV</a></p>
+  <table border="1">
+    <tr><th>Time</th><th>Method</th><th>Path</th><th>Status</th><th>Latency (ms)</th></tr>
+    {% for r in logs %}
+      <tr>
+        <td>{{ r.created_at }}</td>
+        <td>{{ r.method }}</td>
+        <td>{{ r.path }}</td>
+        <td>{{ r.status_code }}</td>
+        <td>{{ r.latency_ms }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
